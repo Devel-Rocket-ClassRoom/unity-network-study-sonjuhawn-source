@@ -1,0 +1,59 @@
+using Unity.Netcode;
+using UnityEngine;
+using Unity.Collections;
+
+public class ScoreBoard : NetworkBehaviour
+{
+    private NetworkList<ScoreEntry> entries;
+
+    private void Awake()
+    {
+        entries = new NetworkList<ScoreEntry>();
+    }
+
+    public override void OnNetworkSpawn()
+    {
+        entries.OnListChanged += OnEntriesChanged;
+    }
+
+    public override void OnNetworkDespawn()
+    {
+        entries.OnListChanged -= OnEntriesChanged;
+    }
+
+    private void OnClientConnected(ulong clientId)
+    {
+        AddEntriesForClient(clientId);
+    }
+
+    private void AddEntriesForClient(ulong clientId)
+    {
+        for(int i =0; i < entries.Count; i++)
+        {
+            if (entries[i].ClientID == clientId)
+                return;
+        }
+        var entry = new ScoreEntry
+        {
+            ClientID = clientId,
+            Name = new FixedString32Bytes($"Player {clientId}"),
+            Score = 0
+        };
+
+        entries.Add(entry);
+    }
+
+    private void OnEntriesChanged(NetworkListEvent<ScoreEntry> changedEvent)
+    {
+        Debug.Log($"[ScoreBoard] {changedEvent.Type} => {entries.Count}");
+        RedrawAll();
+    }
+
+    private void RedrawAll()
+    {
+        for(int i = 0; i<entries.Count; i++)
+        {
+            Debug.Log($"{entries[i].ClientID} / {entries[i].Name} / {entries[i].Score}");
+        }
+    }
+}
