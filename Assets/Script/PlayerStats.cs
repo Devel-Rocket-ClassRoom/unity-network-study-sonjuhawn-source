@@ -35,7 +35,7 @@ public class PlayerStats : NetworkBehaviour
     private void RequestCurrentScoreRpc(RpcParams rpcParams)
     {
         ulong senderClientId = rpcParams.Receive.SenderClientId;
-        SendCurrentScoreRpc(m_Score, RpcTarget.Single(senderClientId, RpcTargetUse.Temp);
+        SendCurrentScoreRpc(m_Score, RpcTarget.Single(senderClientId, RpcTargetUse.Temp));
     }
 
     [Rpc(SendTo.SpecifiedInParams)]
@@ -78,30 +78,6 @@ public class PlayerStats : NetworkBehaviour
         default,
         NetworkVariableReadPermission.Everyone,
         NetworkVariableWritePermission.Owner);
-
-    private void Update()
-    {
-        if (!IsOwner)
-        {
-            return;
-        }
-
-        Keyboard keyboard = Keyboard.current;
-        if(keyboard == null)
-        {
-            return;
-        }
-
-        //if (keyboard.spaceKey.wasPressedThisFrame)
-        //{
-        //    m_Score.Value += m_ScorePerPress;
-        //}
-
-        if (keyboard.hKey.wasPressedThisFrame)
-        {
-            m_HP.Value -= 5;
-        }
-    }
 
     public override void OnNetworkSpawn()
     {
