@@ -16,8 +16,7 @@ GameObject:
   - component: {fileID: 2242406987761912165}
   - component: {fileID: 1276387556215402141}
   - component: {fileID: 3095425644154691836}
-  - component: {fileID: -1713456150869650380}
-  - component: {fileID: 731127439294664280}
+  - component: {fileID: -7986996711906364895}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -223,7 +222,7 @@ MonoBehaviour:
   ShowTopMostFoldoutHeaderGroup: 1
   m_ScorePerPress: 1
   m_StartHealth: 100
---- !u!114 &-1713456150869650380
+--- !u!114 &-7986996711906364895
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -232,38 +231,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 970078785628599303}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 78453b3e948b2734fa0bb91857f876ed, type: 3}
+  m_Script: {fileID: 11500000, guid: 68a66ffe9f869564b93444c9699557d3, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::RPCDemo
+  m_EditorClassIdentifier: Assembly-CSharp::NetworkStudy.Gameplay.CoinCollector
   ShowTopMostFoldoutHeaderGroup: 1
-  m_ActionId: 1
---- !u!54 &731127439294664280
-Rigidbody:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 970078785628599303}
-  serializedVersion: 5
-  m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
-  m_CenterOfMass: {x: 0, y: 0, z: 0}
-  m_InertiaTensor: {x: 1, y: 1, z: 1}
-  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_IncludeLayers:
+  m_PickupSearchRadius: 2
+  coinLayer:
     serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ImplicitCom: 1
-  m_ImplicitTensor: 1
-  m_UseGravity: 0
-  m_IsKinematic: 0
-  m_Interpolate: 0
-  m_Constraints: 80
-  m_CollisionDetection: 0
+    m_Bits: 64
 --- !u!1 &2993806560063597377
 GameObject:
   m_ObjectHideFlags: 0

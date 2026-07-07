@@ -72,11 +72,6 @@ namespace NetworkStudy.Student
                 transform.Translate(0f, 0f, move * m_MoveSpeed * Time.deltaTime);
             }
 
-            if (keyboard.spaceKey.wasPressedThisFrame)
-            {
-                Jump();
-            }
-
             transform.Rotate(0f, turn * m_RotateSpeed * Time.deltaTime, 0f);
 
             if (transform.position.y < 0)
@@ -85,13 +80,6 @@ namespace NetworkStudy.Student
                 var velocity = rb.linearVelocity;
                 rb.linearVelocity = new Vector3(velocity.x, 0, velocity.z);
             }
-        }
-
-        private void Jump()
-        {
-            float jump = Mathf.Lerp(0, 3, 0.8f);
-            transform.Translate(0, jump, 0);
-            rb.useGravity = true;
         }
     }
 }
